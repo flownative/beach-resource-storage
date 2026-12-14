@@ -1,0 +1,53 @@
+#
+# Persistent resource storage for Flow and Neos applications running on Beach.
+#
+# All values are provided by the Beach platform through environment variables,
+# so that the underlying storage provider can be switched without changes to
+# the application's code or configuration.
+#
+# Do not override the storage, target or "persistent" collection in your own
+# Configuration/Production/Beach/Instance/Settings.yaml.
+#
+
+Neos:
+  Flow:
+    resource:
+      storages:
+        beachPersistentResourcesStorage:
+          # Flownative\Google\CloudStorage\GcsStorage or Flownative\Aws\S3\S3Storage
+          storage: '%env:BEACH_RESOURCE_STORAGE_CLASS%'
+          storageOptions:
+            bucket: '%env:BEACH_RESOURCE_STORAGE_BUCKET%'
+            # GcsStorage strips a leading slash, S3Storage does not: an empty prefix
+            # results in identical object names with both providers
+            keyPrefix: ''
+
+      targets:
+        beachPersistentResourcesTarget:
+          # Flownative\Google\CloudStorage\GcsTarget or Flownative\Aws\S3\S3Target
+          target: '%env:BEACH_RESOURCE_TARGET_CLASS%'
+          targetOptions:
+            bucket: '%env:BEACH_RESOURCE_STORAGE_BUCKET%'
+            keyPrefix: ''
+            baseUri: '%env:BEACH_PERSISTENT_RESOURCES_BASE_HOST%%env:BEACH_PERSISTENT_RESOURCES_BASE_PATH%'
+            # Same URI format for both providers, the Beach web server rewrites these URIs
+            persistentResourceUris:
+              pattern: '{baseUri}{sha1}/{filename}'
+
+      collections:
+        persistent:
+          storage: 'beachPersistentResourcesStorage'
+          target: 'beachPersistentResourcesTarget'
+
+Flownative:
+  Aws:
+    S3:
+      profiles:
+        # Only used if the S3 storage / target classes are configured above
+        default:
+          credentials:
+            key: '%env:BEACH_RESOURCE_STORAGE_S3_ACCESS_KEY_ID%'
+            secret: '%env:BEACH_RESOURCE_STORAGE_S3_SECRET_ACCESS_KEY%'
+          region: '%env:BEACH_RESOURCE_STORAGE_S3_REGION%'
+          endpoint: '%env:BEACH_RESOURCE_STORAGE_S3_ENDPOINT%'
+          use_path_style_endpoint: '%env(bool):BEACH_RESOURCE_STORAGE_S3_USE_PATH_STYLE_ENDPOINT%'

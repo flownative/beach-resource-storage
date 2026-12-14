@@ -1,0 +1,26 @@
+{
+    "name": "flownative/beach-resource-storage",
+    "type": "neos-package",
+    "description": "Configures the persistent resource storage and target for Flow and Neos applications running on Flownative Beach",
+    "authors": [
+        {
+            "name": "Flownative GmbH",
+            "email": "support@flownative.com",
+            "homepage": "https://www.flownative.com"
+        }
+    ],
+    "license": [
+        "MIT"
+    ],
+    "require": {
+        "php": "^8.3",
+        "neos/flow": "^8.0 || ^9.0",
+        "flownative/google-cloudstorage": "^6.1",
+        "flownative/aws-s3": "^2.8"
+    },
+    "extra": {
+        "neos": {
+            "package-key": "Flownative.Beach.ResourceStorage"
+        }
+    }
+}
