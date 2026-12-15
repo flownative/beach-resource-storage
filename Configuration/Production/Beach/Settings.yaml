@@ -54,3 +54,5 @@ Flownative:
           # Empty: no object ACL is sent, public access comes from a bucket policy instead
           # (required by providers without object ACLs)
           acl: '%env:BEACH_RESOURCE_STORAGE_S3_ACL%'
+          # Same lifetime as Flownative\Google\CloudStorage\GcsTarget sets for public objects
+          cacheControl: 'public, max-age=1209600'
