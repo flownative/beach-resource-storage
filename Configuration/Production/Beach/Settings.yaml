@@ -27,7 +27,7 @@ Neos:
           # Flownative\Google\CloudStorage\GcsTarget or Flownative\Aws\S3\S3Target
           target: '%env:BEACH_RESOURCE_TARGET_CLASS%'
           targetOptions:
-            bucket: '%env:BEACH_RESOURCE_STORAGE_BUCKET%'
+            bucket: '%env:BEACH_RESOURCE_TARGET_BUCKET%'
             keyPrefix: ''
             baseUri: '%env:BEACH_PERSISTENT_RESOURCES_BASE_HOST%%env:BEACH_PERSISTENT_RESOURCES_BASE_PATH%'
             # Same URI format for both providers, the Beach web server rewrites these URIs
@@ -51,3 +51,6 @@ Flownative:
           region: '%env:BEACH_RESOURCE_STORAGE_S3_REGION%'
           endpoint: '%env:BEACH_RESOURCE_STORAGE_S3_ENDPOINT%'
           use_path_style_endpoint: '%env(bool):BEACH_RESOURCE_STORAGE_S3_USE_PATH_STYLE_ENDPOINT%'
+          # Empty: no object ACL is sent, public access comes from a bucket policy instead
+          # (required by providers without object ACLs)
+          acl: '%env:BEACH_RESOURCE_STORAGE_S3_ACL%'
